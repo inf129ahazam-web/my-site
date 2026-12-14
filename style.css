@@ -1,0 +1,183 @@
+/* ===== ملف التنسيق الوحيد لكل الصفحات ===== */
+
+/* ألوان الموقع بمكان واحد حتى نغيرها بسهولة */
+:root {
+  --navy: #0f2a44;      /* لون السماء الغامق */
+  --blue: #2c6fa8;      /* أزرق للروابط */
+  --amber: #f2a900;     /* لون مدرج الطيران، للأزرار */
+  --cloud: #f3f7fb;     /* خلفية فاتحة */
+  --ink: #1b2733;       /* لون النص */
+  --line: #d3e2f0;      /* حدود خفيفة */
+}
+
+/* box-sizing يخلي العرض يشمل الحدود والحشو (box model) */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.8;
+  color: var(--ink);
+  background: var(--cloud);
+}
+
+/* الصور مرنة: ما تطلع برا الشاشة */
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--blue); }
+
+/* تركيز واضح عند التنقل بالكيبورد (إمكانية الوصول) */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* ===== الهيدر والتنقل ===== */
+.site-header {
+  background: var(--navy);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  display: flex;                 /* flexbox: الشعار والقائمة بصف */
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo { font-size: 1.25rem; font-weight: 700; color: #fff; text-decoration: none; }
+
+.menu-btn {
+  background: none;
+  border: 2px solid #fff;
+  color: #fff;
+  font-size: 1rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* القائمة مخفية بالموبايل وتظهر لما نضغط الزر (نضيف class اسمه open) */
+.main-menu {
+  display: none;
+  width: 100%;
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+.main-menu.open { display: block; }
+
+.main-menu a {
+  display: block;
+  padding: 0.5rem 0;
+  color: #fff;
+  text-decoration: none;
+}
+.main-menu a:hover,
+.main-menu a[aria-current="page"] { color: var(--amber); }
+
+/* ===== الواجهة الرئيسية hero ===== */
+.hero {
+  background: var(--navy);
+  color: #fff;
+  padding: 2rem 1rem 3rem;
+  display: grid;                 /* grid: عمود واحد بالموبايل */
+  gap: 1.5rem;
+}
+.hero h1 { font-size: 1.9rem; line-height: 1.4; margin: 0 0 0.75rem; }
+.hero p { margin: 0 0 1.25rem; color: #dbe8f4; }
+
+.btn {
+  display: inline-block;
+  background: var(--amber);
+  color: var(--ink);
+  font-weight: 700;
+  padding: 0.7rem 1.4rem;
+  border: 0;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.btn:hover { background: #ffc640; }
+
+/* ===== الأقسام العامة ===== */
+.section { padding: 2rem 1rem; max-width: 70rem; margin: 0 auto; }
+.section h2 { color: var(--navy); margin-top: 0; }
+
+.page-title { background: var(--navy); color: #fff; padding: 2rem 1rem; }
+.page-title h1 { margin: 0; max-width: 70rem; margin-inline: auto; }
+
+/* بطاقات الخدمات */
+.cards { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-inline-start: 5px solid var(--amber);
+  padding: 1rem 1.25rem;
+  border-radius: 6px;
+}
+.card h3 { margin: 0 0 0.4rem; color: var(--navy); }
+.card p { margin: 0; }
+
+/* ===== صفحة About ===== */
+.about-grid { display: grid; gap: 1.5rem; }
+.about-img { border-radius: 8px; }
+
+.mission-list { padding-inline-start: 1.25rem; }
+
+/* الجدول: يتمرر أفقياً داخل صندوقه حتى ما يخرب الصفحة بالموبايل */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { border: 1px solid var(--line); padding: 0.6rem 0.8rem; text-align: start; }
+th { background: var(--navy); color: #fff; }
+
+/* ===== نموذج التواصل ===== */
+.contact-grid { display: grid; gap: 2rem; }
+
+.form-field { margin-bottom: 1rem; }
+label { display: block; font-weight: 700; margin-bottom: 0.3rem; }
+input, textarea {
+  width: 100%;
+  padding: 0.6rem;
+  font: inherit;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+}
+textarea { min-height: 8rem; resize: vertical; }
+
+/* رسالة الخطأ أو النجاح (نتحكم بيها من JavaScript عبر الـ classes) */
+.form-msg { padding: 0.6rem 0.8rem; border-radius: 6px; margin: 0 0 1rem; }
+.form-msg.hidden { display: none; }
+.form-msg.error { background: #fde8e8; color: #7a1010; }
+.form-msg.success { background: #e3f5e8; color: #14502a; }
+
+.info-box { background: #fff; border: 1px solid var(--line); padding: 1rem 1.25rem; border-radius: 6px; }
+.info-box p { margin: 0.4rem 0; }
+
+/* ===== الفوتر ===== */
+.site-footer { background: var(--ink); color: #dbe8f4; text-align: center; padding: 1.25rem 1rem; }
+.site-footer p { margin: 0.2rem 0; }
+
+/* ===== الشاشات المتوسطة (تابلت) ===== */
+@media (min-width: 768px) {
+  .menu-btn { display: none; }                 /* ما نحتاج الزر، القائمة ظاهرة */
+  .main-menu { display: flex; width: auto; margin: 0; gap: 1.5rem; }
+  .main-menu a { padding: 0; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .about-grid, .contact-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+
+/* ===== شاشات الكمبيوتر (1200px وفوق) ===== */
+@media (min-width: 1200px) {
+  .hero { grid-template-columns: 1.1fr 1fr; align-items: center; padding: 3.5rem max(1rem, calc((100% - 70rem) / 2)); }
+  .hero h1 { font-size: 2.6rem; }
+  .cards { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* عنوان الجدول مخفي بصرياً لكن يقرأه قارئ الشاشة */
+.visually-caption {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
